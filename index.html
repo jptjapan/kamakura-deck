@@ -13,8 +13,8 @@
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
   :root{
-    --bg:#f4efe4;
-    --bg-2:#ece4d1;
+    --bg:#f1eee7;
+    --bg-2:#e9e4d8;
     --surface:#fffdf7;
     --surface-2:#f9f4e8;
     --ink:#1c2430;
@@ -61,8 +61,8 @@
   body{
     margin:0;
     background:
-      radial-gradient(1100px 500px at 85% -5%, rgba(168,50,38,.07), transparent 60%),
-      radial-gradient(900px 480px at -10% 30%, rgba(34,52,79,.08), transparent 60%),
+      radial-gradient(1100px 500px at 85% -5%, rgba(168,50,38,.03), transparent 60%),
+      radial-gradient(900px 480px at -10% 30%, rgba(34,52,79,.035), transparent 60%),
       var(--bg);
     color:var(--ink);
     font-family: ui-sans-system, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
@@ -79,23 +79,29 @@
   .page{ max-width:1180px; margin:0 auto; padding:0 20px 72px; }
 
   /* ---------- Deck header ---------- */
-  .deck-head{ padding:44px 0 10px; max-width:760px; }
+  .deck-head{ padding:32px 0 10px; max-width:760px; }
   .deck-meta{
     display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
-    font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
+    font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-2);
   }
   .deck-meta .brand{ color:var(--vermillion); }
   .deck-meta .sep{ width:22px; height:1px; background:var(--line-strong); }
   .deck-head h1{
     font-family:"Shippori Mincho","Noto Serif JP",serif;
-    font-weight:800; font-size:clamp(2.3rem, 6vw, 3.9rem); line-height:1.08; letter-spacing:-.01em;
-    margin-top:18px;
+    font-weight:800; font-size:clamp(1.85rem, 4.4vw, 2.6rem); line-height:1.16; letter-spacing:-.01em;
+    margin-top:12px;
   }
+  .deck-head h1 .h-line{ display:block; white-space:nowrap; }
   .deck-head h1 em{ font-style:normal; color:var(--vermillion); }
-  .lede{ margin-top:18px; font-size:1.08rem; color:var(--ink-2); max-width:62ch; }
+  .lede{ margin-top:12px; font-size:.95rem; line-height:1.6; color:var(--ink-2); max-width:62ch; }
   .lede strong{ color:var(--ink); }
+  @media (max-width:480px){
+    .deck-head{ padding-top:26px; }
+    .deck-head h1{ font-size:1.68rem; }
+    .lede{ font-size:.92rem; }
+  }
 
-  .dealt{ margin-top:26px; max-width:520px; }
+  .dealt{ margin-top:20px; max-width:520px; }
   .dealt-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:.82rem; font-weight:600; color:var(--ink-2); }
   .dealt-row b{ color:var(--ink); font-size:.95rem; }
   .dealt-track{ margin-top:8px; height:8px; border-radius:99px; background:var(--bg-2); border:1px solid var(--line); overflow:hidden; }
@@ -732,7 +738,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>For Just Passing Through Japan</span>
     </div>
-    <h1>The people who made<br>Kamakura <em>possible</em>.</h1>
+    <h1><span class="h-line">The people who made</span><span class="h-line">Kamakura <em>possible</em>.</span></h1>
     <p class="lede">Not a most-wanted list — a most-<strong>needed</strong> one. Twelve main players who made Kamakura possible, dealt one card a day onto the table. <strong>Ten cards are face up: Yoritomo, Masako, Tokimasa, Yoshitoki, Yoriie, Sanetomo, Yasutoki, Yoshitsune, Shizuka Gozen and Wada Yoshimori.</strong> Tap any card to see it large, then tap it again to flip it and read its story — every back labels what <strong>we know</strong>, what <strong>the chronicle says</strong>, and what is only <strong>legend</strong>.</p>
     <div class="dealt" aria-label="Deck progress: 10 of 12 main players dealt">
       <div class="dealt-row"><span><b>10</b> of 12 main players dealt</span><span>Full 52-card deck to follow</span></div>
