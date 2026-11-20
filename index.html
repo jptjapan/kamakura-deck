@@ -518,11 +518,24 @@
   @media (max-width: 560px){
     /* still small on a phone — two to a row; large only on tap */
     .first-hand{ grid-template-columns:repeat(2,1fr); gap:14px; }
-    .first-hand .front-plate h2{ font-size:.92rem; }
-    .first-hand .front-plate{ padding:9px 18px 13px; }
+    /* Names must fit whole inside the small name plate: at this
+       width a card is only ~140px across, so the name drops well
+       below the old .92rem, letter-spacing closes up, and the
+       plate's side padding slims down — the longest lines
+       ("MINAMOTO NO", "YOSHITSUNE", "YOSHIMORI") then sit clear
+       of the card edges and of the big corner rank/suit, which
+       stay exactly as they are. */
+    .first-hand .front-plate h2{ font-size:.8rem; letter-spacing:0; line-height:1.25; overflow-wrap:anywhere; }
+    .first-hand .front-plate{ padding:9px 12px 13px; }
     .first-hand .back-detail p{ font-size:.72rem; }
     .first-hand .back-stats li{ font-size:.68rem; }
     .card-modal-stage .playing-card{ width:min(92vw, 54vh); }
+  }
+  @media (max-width: 400px){
+    /* the narrowest phones (~360–390px): one more step down so
+       every name still fits whole on its two lines */
+    .first-hand .front-plate h2{ font-size:.74rem; }
+    .first-hand .front-plate{ padding-left:10px; padding-right:10px; }
   }
 
   /* ---------- Story column (below the table) ---------- */
