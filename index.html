@@ -728,6 +728,58 @@
     .hand-spot{ padding:20px 4px 6px; }
     .hand-spot::after{ display:none; }
   }
+
+  /* ---------- Small-card portrait fix (13 Dec 2026) ----------
+     The small fronts on the felt squeezed the portrait into a wide
+     letterbox (flex leftover after a tall name plate), so most
+     figures were cropped out. Small cards are now a taller
+     tarot-like 5:8.95, the portrait gets a fixed 4:5 window, each
+     figure is focal-pointed so the face sits in frame, and the
+     plate keeps just the Japanese name + name (dates and epithet
+     still show in the enlarged view). Large/modal card unchanged. */
+  .hand-slot .playing-card{ aspect-ratio:5/8.95; max-width:270px; }
+  .first-hand .portrait{
+    margin:38px 9px 0; width:calc(100% - 18px);
+    flex:none; aspect-ratio:4/5;
+  }
+  .first-hand .portrait img{ object-position:50% 8%; }
+  .first-hand .hand-slot:nth-child(8) .portrait img,
+  .first-hand .hand-slot:nth-child(9) .portrait img,
+  .first-hand .hand-slot:nth-child(10) .portrait img,
+  .first-hand .hand-slot:nth-child(17) .portrait img,
+  .first-hand .hand-slot:nth-child(20) .portrait img,
+  .first-hand .hand-slot:nth-child(21) .portrait img{ object-position:50% 22%; }
+  .first-hand .hand-slot:nth-child(11) .portrait img,
+  .first-hand .hand-slot:nth-child(13) .portrait img,
+  .first-hand .hand-slot:nth-child(16) .portrait img,
+  .first-hand .hand-slot:nth-child(18) .portrait img{ object-position:50% 42%; }
+  .first-hand .hand-slot:nth-child(19) .portrait img{ object-position:50% 68%; }
+  .first-hand .hand-slot:nth-child(15) .portrait img{ object-position:50% 100%; }
+  .first-hand .front-plate{ margin-top:auto; padding:9px 30px 14px; }
+  .first-hand .front-plate .jp{ line-height:1.15; }
+  .first-hand .front-plate h2{ line-height:1.18; margin-top:3px; }
+  .first-hand .front-plate .dates,
+  .first-hand .front-plate .epithet{ display:none; }
+  .first-hand .corner .rank{ font-size:1.35rem; }
+  .first-hand .corner .suit{ font-size:1.2rem; }
+  .first-hand .corner.tl{ top:10px; left:12px; }
+  .first-hand .corner.br{ bottom:10px; right:12px; }
+  @media (max-width:1020px){
+    .first-hand{ grid-template-columns:repeat(3,1fr); gap:16px; }
+  }
+  @media (max-width:680px){
+    .first-hand{ grid-template-columns:repeat(2,1fr); gap:12px; }
+  }
+  @media (max-width:560px){
+    .first-hand .portrait{ margin-top:32px; }
+    .first-hand .front-plate{ padding:8px 24px 12px; }
+    .first-hand .front-plate h2{ font-size:.8rem; letter-spacing:0; line-height:1.22; overflow-wrap:anywhere; }
+    .first-hand .front-plate .jp{ font-size:.6rem; }
+  }
+  @media (max-width:400px){
+    .first-hand .front-plate h2{ font-size:.74rem; }
+    .first-hand .front-plate{ padding-left:20px; padding-right:20px; }
+  }
 </style>
 </head>
 <body>
